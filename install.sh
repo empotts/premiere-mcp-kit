@@ -20,8 +20,10 @@ if [[ "${1:-}" != "--no-skill" ]]; then
   mkdir -p "$skills_dir"
   target="$skills_dir/premiere-mcp"
   if [[ -e "$target" && ! -L "$target" ]]; then
-    mv "$target" "$target.bak.$(date +%s)"
-    echo "Existing skill moved to $target.bak.*"
+    # Back up outside the skills folder so the old copy doesn't load as a duplicate skill.
+    backup="$HOME/.local/share/premiere-mcp-bridge/skill-backup-$(date +%s)"
+    mv "$target" "$backup"
+    echo "Existing skill moved to $backup"
   fi
   ln -sfn "$here/skill/premiere-mcp" "$target"
   echo "Skill linked: $target -> $here/skill/premiere-mcp"
