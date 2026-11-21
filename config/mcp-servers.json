@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "premiere": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["~/.local/share/premiere-mcp-bridge/premiere_mcp.py"]
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+ "addEffects": {
+  "summary": "Adds one or more effects to a clip, either on the timeline or in the Project panel, and returns an ID for each new effect so you can set its values next. You can add several effects in one go, and the whole batch undoes as one step. Non-legacy effects are preferred over the '(Legacy)' versions unless you ask for one specifically. This changes the project (not read-only); it only adds effects, though the tool is annotated as potentially destructive.",
+  "keyInputs": "Project ID; the clip to target (sequence ID plus clip node ID, or project item ID); the list of effects to add; then use setEffectParameters to set values."
+ },
+ "addGraphics": {
+  "summary": "Adds native graphic items containing text or vertical text to a sequence, or adds text layers to an existing graphic item. New layers use default styling, so you adjust the look afterward. This changes the project (not read-only; annotated as potentially destructive).",
+  "keyInputs": "Project ID; sequence ID; list of graphic items to create or to add layers to."
+ },
+ "addTracksToSequence": {
+  "summary": "Adds one or more video, audio, audio submix, or data tracks to a sequence in a single undoable step. You choose how many (1 to 100), where they go (or leave it blank to add them at the end), and for audio tracks the channel layout: mono, stereo, 5.1, or multichannel. This changes the sequence (not read-only).",
+  "keyInputs": "Project ID; sequence ID; track type; number of tracks; insert position; audio channel type for audio tracks."
+ },
+ "addTransitions": {
+  "summary": "Places video or audio transitions on clip edges or at track positions in a sequence, using a transition name from the available effects list. You can set duration, alignment, and single-sided behavior for each placement, with top-level values applying to all placements unless overridden. It reports the requested and applied duration and alignment, plus any errors per placement. This changes the project (not read-only).",
+  "keyInputs": "Project ID; sequence ID; transition name; placements (which clip edges or tracks); duration and alignment."
+ },
+ "autoReframe": {
+  "summary": "Makes a copy of a sequence at a different aspect ratio and starts Auto Reframe analysis on its video clips, which tries to keep the subject in frame. You can optionally nest clips first and pick a subject-motion preset. The analysis runs in the background, and the tool returns the new sequence's ID once it has started. This changes the project (not read-only).",
+  "keyInputs": "Project ID; source sequence ID; target aspect ratio; output sequence name; optional motion preset and nest-clips setting."
+ },
+ "browseDirectory": {
+  "summary": "Lists the files and folders directly inside a folder on the local computer, with simple details, sorted by name and returned in pages of up to 200 items. Use it to look through a folder's contents, for example before importing media. This is read-only and changes nothing.",
+  "keyInputs": "Absolute folder path; the next-page cursor from the previous result (omit on the first call)."
+ },
+ "copyTrackItemAttributes": {
+  "summary": "Copies effects and settings from one clip to one or more other clips, the same as Copy then Paste Attributes. You can choose which settings to copy (motion, opacity, time remapping, masks, audio panner, video effects, audio effects), and keyframe timing is scaled to fit each destination's length by default. This changes the project (not read-only).",
+  "keyInputs": "Project ID; source sequence ID and source clip node ID; list of destination clips; which attributes to copy."
+ },
+ "createBins": {
+  "summary": "Creates one or more bins (folders) in the Project panel to organize your media. Bins go in the project root unless you name a parent bin. This changes the project (not read-only).",
+  "keyInputs": "Project ID; list of bin names; optional parent bin ID."
+ },
+ "createMask": {
+  "summary": "Creates an object mask from points you specify on a frame of a clip, using normalized frame coordinates. The mask starts unattached, and you can attach it as an alpha matte under Opacity or to a parent effect. This changes the project (not read-only; annotated as potentially destructive).",
+  "keyInputs": "Project ID; sequence ID and clip node ID; a time where the object is visible; mask points or segmentation parameters; attach target (alpha matte or parent effect)."
+ },
+ "createMulticamSourceSequence": {
+  "summary": "Builds one or more multicam source sequences, each from two or more source clips, so the camera angles can be switched between. Each sequence takes its settings from its first video clip, so the clip order matters. This changes the project (not read-only).",
+  "keyInputs": "Project ID; list of sequences, each with two or more source clips in the order you want."
+ },
+ "createSequences": {
+  "summary": "Creates one or more sequences in a single batch. If you give it clip IDs, each sequence is built from that media with settings matching the source; otherwise it creates an empty sequence. It returns sequence IDs for follow-up steps such as editing or adding markers. This changes the project (not read-only).",
+  "keyInputs": "Project ID; list of sequence requests, optionally with the clip IDs to build each one from."
+ },
+ "createSubClips": {
+  "summary": "Creates one or more subclips (shorter portions) from existing project clips, using in and out points in seconds, or the full clip if you leave both out. Names are generated if you do not give one, and trimming is locked to the subclip edges by default. It returns the new subclip ID for each input. This changes the project (not read-only).",
+  "keyInputs": "Project ID; list of clips with optional in/out points (seconds) and names; restrict-trimming setting."
+ },
+ "createSyntheticMedia": {
+  "summary": "Creates generated project items: adjustment layer, bars and tone, black video, color matte, transparent video, or counting leader. Items go into a chosen bin or the project root. This changes the project (not read-only).",
+  "keyInputs": "Project ID; list of item types to create; optional target bin ID."
+ },
+ "createTranscript": {
+  "summary": "Starts a background speech-to-text transcription for a clip in the Project panel. You can set the language, speaker separation (diarization), and audio channel, or leave them to the app's preferences. It fails if the clip already has a completed or in-progress transcript; use getTranscript to check progress and get the results. This starts a background job (not read-only).",
+  "keyInputs": "Project ID; clip project item ID; optional language, speaker-separation mode, and audio channel index."
+ },
+ "deleteProjectItems": {
+  "summary": "Deletes items from the Project panel. Source media files on disk are not deleted. Items still used in a sequence are skipped and returned in a list with the sequences that use them; to delete those, first remove their clips from the sequences. Destructive (not read-only): it removes project items.",
+  "keyInputs": "Project ID; list of project item IDs to delete."
+ },
+ "deleteTrackItems": {
+  "summary": "Removes clips from the timeline, either ripple-deleting (closing the gap) or lifting (leaving a gap). By default, linked audio and video partners are deleted together, and all deletions undo as one step. Destructive (not read-only): it removes clips from the sequence, not files from disk.",
+  "keyInputs": "Project ID; sequence ID; list of clip node IDs; ripple on or off; whether to delete linked partners."
+ },
+ "deleteTracks": {
+  "summary": "Deletes one or more tracks from a sequence, identified by track type and position, as a single undoable step. The last video or audio track cannot be deleted. Destructive (not read-only): it removes the tracks from the sequence.",
+  "keyInputs": "Project ID; sequence ID; list of track descriptors (track type and index)."
+ },
+ "editColorEffect": {
+  "summary": "Changes the color grade on video clips or whole sequences. It can attach the default color grade to a target, add color adjustment or style modules inside an existing grade, or set static values for a grade's parameters. Each change in a call is grouped into one undo step. This tool can change or remove the existing color work, so use it when you intend to alter a grade.",
+  "keyInputs": "agentProjectId; requests (each with a target clip or sequence, an op of add or changeparam, a componentPath, and the children or params to write)."
+ },
+ "editMask": {
+  "summary": "Changes an existing mask on a clip: sets its parameters (such as inverting it), moves it to a different effect or opacity matte or leaves it unassigned, or deletes it. Masks are addressed the same way getMasks reports them. This tool can delete masks, so treat it as a change to the project.",
+  "keyInputs": "operation (setParams, move, or delete); componentIndex; sequenceId and nodeId of the clip; destination for moves; params or inverted for setParams."
+ },
+ "editTranscript": {
+  "summary": "Creates or edits the transcript of a clip in the project bin (not sequences). You can replace the whole transcript, fix or delete words inside chosen time ranges (for example, removing filler words), and reassign or rename speakers. The whole edit is one undo step, and if it fails nothing is changed. This tool can delete words, so it changes the transcript.",
+  "keyInputs": "itemId of the clip; transcript (text, timing and speakers in the transcript format); ranges (optional time spans to replace); speakerMode (merge or replace)."
+ },
+ "executeMCPScript": {
+  "summary": "Runs a short JavaScript script that calls several other Premiere tools in one go and returns only the final result, which saves round trips. Because the script can call any tool, it can also make changes, and it is flagged as potentially destructive. Use it for multi-step jobs; the tool description says to load the programmatic-tool-calling skill before writing a script.",
+  "keyInputs": "script (an async JavaScript function body; whatever it returns becomes the result)."
+ },
+ "exportMedia": {
+  "summary": "Exports a sequence or clip to a media file using an encoder preset. Direct mode renders inside Premiere Pro and waits until the file is written, but only works for sequences. AME mode queues the job in Adobe Media Encoder and returns right away, and needs AME installed. It does not change the source media or the project.",
+  "keyInputs": "itemId of the sequence or clip; preset (a .epr file path or a presetId from getExportPresets); outputPath (the parent folder must already exist); mode (direct or ame); exportRange (full or inToOut)."
+ },
+ "getAppliedEffects": {
+  "summary": "Read-only. Lists the effects already applied to a timeline clip or a master clip. Use it to see what is on a clip, then pass the returned componentIds to getEffectParams to read their settings.",
+  "keyInputs": "sequenceId and nodeId for a timeline clip, or itemId for a master clip."
+ },
+ "getAppliedTransitions": {
+  "summary": "Read-only. Shows the transitions attached to the start or end edges of one or more timeline clips. Use it to check which transitions are already in place before adding or removing any.",
+  "keyInputs": "sequenceId; nodeIds (one or more clip node IDs)."
+ },
+ "getAvailableEffects": {
+  "summary": "Read-only. Lists the video and audio effects and transitions Premiere offers, optionally narrowed by name or type. Use it to find the exact name of an effect before adding it. Non-legacy effects are preferred over ones labeled Legacy unless you ask for them.",
+  "keyInputs": "nameFilter (text that appears in the effect name); resultType (effects, transitions, or all); mediaType; sequenceId and nodeId if you want audio compatibility for a specific clip."
+ },
+ "getClipMetadata": {
+  "summary": "Read-only. Returns information about project clips, such as duration, frame rate, codec, resolution, file path and XMP metadata fields like title or description. A discover mode first lists which fields actually have values, and results come back in pages. Use it to look up or audit clip details.",
+  "keyInputs": "itemIds (clips to query); mode (select or discover); fields (for select); pattern (optional text filter for discover); cursor for the next page."
+ },
+ "getColorClipMetadata": {
+  "summary": "Read-only. Reads the Color page Clip Grid notes for timeline clips: scene, shot, log note, description, tape name, codec, clip ID, date created, and whether the clip is graded. It handles many clips in one call and reports errors per clip.",
+  "keyInputs": "requests (each with a sequenceId and nodeId for a timeline clip)."
+ },
+ "getColorEffect": {
+  "summary": "Read-only. Returns the full color grade of a clip or sequence as one nested tree showing each adjustment, style, LUT or filter with its parameter values. Use it to inspect a grade before editing it. If no grade is attached, it says so.",
+  "keyInputs": "target (a clip with sequenceId and nodeId, or a sequence with sequenceId); agentProjectId."
+ },
+ "getColorManagementSettings": {
+  "summary": "Read-only. Reports the color management settings (Sequence Clip, Source Clip and sequence level) for clips, master clips or sequences, and shows which controls can be edited. Use it to check color setup before changing it with setColorManagementSettings.",
+  "keyInputs": "requests (each targeting a clip, master clip or sequence); agentProjectId."
+ },
+ "getColorStyles": {
+  "summary": "Read-only. Lists the style modules that can be placed inside a color style. Use it to find the exact name to pass to editColorEffect when adding a style.",
+  "keyInputs": "agentProjectId."
+ },
+ "getEditingContext": {
+  "summary": "Read-only. Reports what the editor is working on right now: the active sequence, the playhead and work-area marks, the clip loaded in the Source Monitor, selected clips in the timeline, which monitor was used last, and the project panel selection. Use it as the first call in an editing task so you know the current target. Returns an empty result if nothing is open.",
+  "keyInputs": "None. It takes no parameters."
+ },
+ "getEffectParams": {
+  "summary": "Read-only. Returns the parameter names, metadata and current values for specific effects. Use it to read what an effect is set to, and the paramIndex values you need before changing anything with setEffectParameters.",
+  "keyInputs": "componentIds (from getAppliedEffects); sequenceId and nodeId for a timeline clip, or itemId for a master clip; agentProjectId."
+ },
+ "getExportPresets": {
+  "summary": "Read-only. Lists the encoder presets available for export, filtered by format, name or whether they are system or user presets. Use it to find a presetId to pass to exportMedia. HEVC and ingest-only presets are not included.",
+  "keyInputs": "format (for example h264 or quicktime); nameContains (for example prores); scope (system, user or all); limit and offset for paging."
+ },
+ "getGraphicsProperties": {
+  "summary": "Read-only. Reads the text layers of native Premiere graphics on a sequence, along with the component IDs and values needed to edit them. Motion Graphics Templates are not supported. Use it to see the current text in a graphic before changing it.",
+  "keyInputs": "sequenceId; nodeIds (graphic clips from getSequenceStructure); agentProjectId."
+ },
+ "getInOutPoints": {
+  "summary": "Read-only. Reports the In and Out marks on clips and sequences, so you can check exactly where a piece of footage or a timeline starts and ends. Marks that were never set are left out of the result. Use it before editing or exporting when you need the exact range.",
+  "keyInputs": "agentProjectId (project id from getOpenProjects); itemIds (the clips or sequences to read)"
+ },
+ "getMarkers": {
+  "summary": "Read-only. Lists markers on a sequence (timeline markers) or on a clip (clip-level markers on the master clip), optionally filtered by marker type such as Comment, Chapter, ColorGrade, or WebLink. Results come back in pages. Use it to review notes, chapters, or to get marker IDs before changing them.",
+  "keyInputs": "itemId (sequence or clip); type (optional filter, e.g. Chapter); limit (markers per page, default 200); cursor (to fetch the next page)"
+ },
+ "getMasks": {
+  "summary": "Read-only. Lists the masks on video clips in a sequence, whether or not they are assigned to anything. It can also include each mask's parameters and its bounding-box region in the sequence frame at a chosen time. Results come back in pages. Use it to audit masks or to find the parameter numbers that editMask can change.",
+  "keyInputs": "sequenceId; nodeIds (the video clips to check); includeParams and includeBoundingBox (optional extra detail); time (optional frame time for the bounding box)"
+ },
+ "getOpenProjects": {
+  "summary": "Read-only. Lists every project that is currently open in Premiere Pro, with each one's agent project ID, file path, and which one is active. Almost every other tool needs the project ID this returns, so it is usually the first call you make.",
+  "keyInputs": "None required"
+ },
+ "getProgress": {
+  "summary": "Read-only. Checks on a background job such as a transcription or a render sent to Media Encoder, using the progress ID that the starting tool returned. It reports whether the job is in progress, complete, cancelled, failed, or paused, plus a 0-1 progress value and the job's title. Use it to wait on long jobs.",
+  "keyInputs": "progressID (from the tool that started the job); delaySeconds (optional wait of up to 60 seconds between checks)"
+ },
+ "getProjectInfo": {
+  "summary": "Read-only. Shows the selected project's name, file location, general settings, and where its scratch disks are. Use it to confirm you are working in the right project or to check project-level settings.",
+  "keyInputs": "agentProjectId (from getOpenProjects)"
+ },
+ "getProjectItems": {
+  "summary": "Read-only. Gives a flat list of the project panel's bins, clips, and sequences with their names, paths, and item IDs. You can filter by type or a path pattern, or look up specific IDs. Results come back in pages. Use it to find footage or sequences and get the IDs other tools need.",
+  "keyInputs": "agentProjectId; type (bin, clip, or sequence) or path (a pattern such as Footage/* or **/*Interview*); itemIds (direct lookup); limit"
+ },
+ "getSequenceStructure": {
+  "summary": "Read-only. Shows the tracks in a sequence and every clip on them, with timeline positions, source in and out points, clip names, and item types such as graphics, nested sequences, or adjustment layers. A summary-only mode gives just the track list and counts. Results come back in pages. Use it to understand how a timeline is built before changing it.",
+  "keyInputs": "sequenceId (from getProjectItems); trackFilter (video, audio, or data); startTime (where to begin); limit (0 for summary only)"
+ },
+ "getTrackItemProperties": {
+  "summary": "Read-only. Reads the name, mute state, color label, timeline start, end and duration, track number, and media type of specific clips on the timeline. It is the read-only counterpart to setTrackItemProperties. A bad ID returns an error for that clip only, without failing the whole request.",
+  "keyInputs": "sequenceId (the sequence holding the clips); nodeIds (the clips to read, found with getSequenceStructure)"
+ },
+ "getTranscript": {
+  "summary": "Read-only. Returns the speech-to-text transcript or caption tracks for a clip or sequence. It can give segments, a word-by-word list with timing and confidence (including filler words and profanity tags), or a transcript document that editTranscript can accept back. The description recommends reading segments first, then words for the part you plan to edit. Results come back in pages.",
+  "keyInputs": "itemId (clip or sequence); type (transcript or captions); detail (segments, words, or spec); limit (segments or words per page)"
+ },
+ "getTypeScriptDefinitions": {
+  "summary": "Read-only. Returns the TypeScript type definitions for the tools, meant for people writing scripts that run through executeMCPScript. It does not touch the project or the timeline. You would use it only when automating Premiere with custom scripts.",
+  "keyInputs": "names (optional list to limit output to certain tools); includeDescriptions (adds explanatory comments)"
+ },
+ "importAfterEffectsProject": {
+  "summary": "Not read-only. Annotated as potentially destructive, so it can change the project. It brings compositions from After Effects project (.aep) files into Premiere without opening the UI. Use this instead of importFiles for .aep files. Each file's entry succeeds or fails on its own, and the results go into the chosen bin.",
+  "keyInputs": "agentProjectId; imports (each file path plus a composition name or index); targetBinId (optional destination bin)"
+ },
+ "importFiles": {
+  "summary": "Not read-only. Annotated as potentially destructive, so it can change the project. It brings media files from disk into the project's bins, defaulting to the top-level project. It returns the new items' IDs, names, and types. Use it to add footage, audio, or graphics to a project.",
+  "keyInputs": "agentProjectId; filePaths (full file paths on disk); targetBinId (optional destination bin)"
+ },
+ "insertClipsToSequence": {
+  "summary": "Not read-only. Annotated as potentially destructive, so it can change the timeline. It places one or more clips onto a sequence, either at a set time, appended to the end, or chained after the previous clip. It supports overwrite (default) or insert editing and three-point edits with source in and out points. If the sequence is empty, it can match the sequence's settings to the clip first.",
+  "keyInputs": "sequenceId; clips (each with itemId, startTime such as seconds, append, or chain, optional source in/out points, and optional target tracks); matchSequenceSettingsToClip (optional)"
+ },
+ "interpretFootage": {
+  "summary": "Not read-only. Annotated as potentially destructive, so it can change the project. It overrides how Premiere interprets project clips, most often to make footage play as slow motion, for example treating 60 fps footage as 24 fps. Only the fields you supply change. It works on the master clips in the project, not on copies placed in the timeline.",
+  "keyInputs": "agentProjectId; clips (each with the clip's ID and the overrides to apply, such as frameRate)"
+ },
+ "manageMarkers": {
+  "summary": "Not read-only. Annotated as potentially destructive, so it can change the sequence. It adds, updates, or removes markers on a sequence. Adding requires a time for each marker, while updating and removing use marker IDs from getMarkers or from earlier add results.",
+  "keyInputs": "sequenceId; action (add, update, or remove); markers (the list of entries, each with a time for adds or a marker ID for updates and removals)"
+ },
+ "moveOrCopyProjectItems": {
+  "summary": "Not read-only. Annotated as potentially destructive, so it can change the project. It moves clips, bins, or sequences into a different bin, or duplicates them in the same bin under a new name. Moves and copies can be mixed in one call, and the whole batch counts as a single undo step.",
+  "keyInputs": "agentProjectId; items (each with the item ID, copy set to true or false, a destination bin for moves, or a new name for copies)"
+ },
+ "moveOrCopyTrackItems": {
+  "summary": "Moves clips on the timeline to a new time, a different track, a different sequence, or a different project, or duplicates them to those places instead. Use it to reposition a clip or to make copies of clips elsewhere. Moves and copies in the same open project are grouped as one undo step, and linked audio/video partners come along by default. This can change the timeline (it is flagged as potentially destructive), since a move can overwrite clips in its path or push them aside.",
+  "keyInputs": "sequenceId (the source sequence), items (the clips to move or copy), copy (off to move, on to duplicate), where to put them (time offset or target start time, plus target track), overlapMode (overwrite or insert)"
+ },
+ "razorTrackItems": {
+  "summary": "Cuts clips in two at one or more points on the timeline, like the razor or blade tool. Nothing moves or gets deleted; every clip crossing a given time is split at that time. Use it to split clips before editing out a section or re-timing part of a clip. The cuts are one undo step, but the tool is flagged as potentially destructive because it changes the timeline.",
+  "keyInputs": "sequenceId (the sequence), times (the sequence times to cut at), tracks or mediaType (which tracks to cut, one or the other per entry)"
+ },
+ "readTextDataFromFile": {
+  "summary": "Reads the text of a plain UTF-8 text file, such as a subtitle, script, or caption file, given its full path. It is read-only and returns up to 128 KB per call. For longer files, read in pieces by setting a starting point and length, and it reports how much text is left.",
+  "keyInputs": "filePath (full path to the text file), startChar (where to begin, default the start), lengthChar (how much to read, default to the end)"
+ },
+ "removeEffects": {
+  "summary": "Removes effects that were applied to a timeline clip or a master clip, all in one undo step, and reports any that could not be removed. Use getAppliedEffects first to find the effect IDs. Some built-in, nested, archived, panner, and special master-clip components cannot be removed. It deletes effects, so it changes the project.",
+  "keyInputs": "effects (IDs of the effects to remove, from getAppliedEffects), sequenceId plus nodeId (for a timeline clip), or itemId (for a master clip)"
+ },
+ "removeTransitions": {
+  "summary": "Removes one or more transitions, such as cross dissolves, from the timeline in a single undo step. Use it to clear transitions out of a sequence. It deletes things from the timeline, so it is flagged as potentially destructive.",
+  "keyInputs": "sequenceId (the sequence), nodeIds (node IDs of the transitions to remove)"
+ },
+ "renameProjectItems": {
+  "summary": "Renames items in the project panel by their IDs. Every new name is checked first, and then all the renames are applied together as one action. It changes names in the project, so it is flagged as potentially destructive.",
+  "keyInputs": "items (a list of item ID and new name pairs)"
+ },
+ "renderFrame": {
+  "summary": "Renders a single still frame from a sequence (the full composite at that moment) or from a clip (its raw source footage) and returns it as an image. It is read-only and does not export anything. Use it to visually check a moment in the edit without exporting the whole sequence. Default size is 640 by 360 and the maximum is 1568 pixels.",
+  "keyInputs": "itemId (the sequence or clip), time (the moment to render), width and height (optional output size)"
+ },
+ "setColorManagementSettings": {
+  "summary": "Changes the color management settings for several targets at once, covering sequence clips, source clips, and the sequence itself. Changing a master clip affects every instance of that clip. Each request can succeed or fail on its own, and the successful ones form one undo step. Use getColorManagementSettings first to check what can be edited and what the current settings are.",
+  "keyInputs": "requests (a list of color management changes, each naming its target and the settings to set)"
+ },
+ "setEffectParameters": {
+  "summary": "Changes the parameter values of existing effects and/or turns effects on or off (bypass) without a full removal. Each entry needs at least one of a parameter change or an on/off change. It edits the effects on a clip, so it is flagged as potentially destructive. Use getEffectParams or getAppliedEffects to find the effects and their current values.",
+  "keyInputs": "effects (the effects to update, each with its new parameter values and/or enabled state), sequenceId plus nodeId (for a timeline clip), or itemId (for a master clip)"
+ },
+ "setGraphicsProperties": {
+  "summary": "Changes the text, style, and layout of native text layers in a graphic. Values you give are set exactly, replacing the current ones. Use getGraphicsProperties first to find the layer IDs. One call can make up to 100 separate edits. It changes the graphic, so it is flagged as potentially destructive.",
+  "keyInputs": "sequenceId (the sequence), edits (a list of text layer changes, each identifying its layer by node ID and component ID and giving the new text or style values)"
+ },
+ "setInOutPoints": {
+  "summary": "Sets or clears the In and Out marks on clips and sequences. It does not trim or delete anything. All edits in one call are committed as a single undo step. Use it to mark a range for export or for a later edit. It changes the marks, so it is flagged as potentially destructive.",
+  "keyInputs": "requests (each with the item ID, an action such as setIn, setOut, setInOut, clearIn, clearOut, or clearInOut, and the in and out times)"
+ },
+ "setLabelColors": {
+  "summary": "Sets the color label on project items or on timeline clips. Pick a color by its number from 0 to 15 or by its name, such as Violet or Yellow. Names are matched case-insensitively and respect any custom label names the user has set. It changes labels, so it is flagged as potentially destructive.",
+  "keyInputs": "items (each with a target, either a project item ID or a sequence ID plus node ID, and a color by index or by name)"
+ },
+ "setTrackItemProperties": {
+  "summary": "Changes properties of individual timeline clips without touching the source item in the project panel. You can rename a clip as shown on the timeline, set its color label, mute it, or change which camera is active on a multicam clip. To switch cameras at certain times, razor the clip at those times first, then set the camera on the later pieces. It changes the timeline, so it is flagged as potentially destructive.",
+  "keyInputs": "items (each with sequenceId, nodeId, and at least one of name, color, muted, or cameraIndex; cameraIndex is zero-based, so camera 1 in the UI is 0)"
+ },
+ "trackMask": {
+  "summary": "Tracks a mask across the frames of a clip so it follows a moving subject. The default is bidirectional, which covers the whole clip. If the result reports success, trust it and do not render frames to check. Do not re-run it to extend a partial span unless the user asks. It changes the mask data, so it is flagged as potentially destructive.",
+  "keyInputs": "sequenceId plus nodeId (the clip), componentIndex (the mask's index from getMasks or createMask), time (where to start tracking, default is the playhead), direction (default bidirectional)"
+ },
+ "trimTrackItems": {
+  "summary": "Adjusts where a clip starts and ends on the timeline by changing its in and out points. The default overwrite trim changes only that clip's edges, while ripple mode also shifts the clips that follow it. Linked audio and video are trimmed too by default. Trims in one call are checked against the original state, so chain dependent trims in separate calls. It changes the timeline, so it is flagged as potentially destructive.",
+  "keyInputs": "sequenceId (the sequence), items (each with a new start time as the in point and/or a new end time as the out point), ripple (true to shift later clips, default false), trimLinked (default true)"
+ },
+ "universalSearch": {
+  "summary": "Searches the whole project for footage or moments by what is seen, heard, said, marked, or tagged in metadata. Visual and audio search match by meaning, so describe the scene or sound in plain English. It is read-only and changes nothing. If the results say analysis is incomplete, tell the user that some clips were not searched.",
+  "keyInputs": "query (the search text, or a filter that limits the search to one agent such as visual, audio, transcript, marker, or metadata)"
+ },
+ "writeTextDataToFile": {
+  "summary": "Creates a new text file, such as a subtitle or notes file, in the Assistant subfolder of the Capture-and-Generate scratch folder and returns its full path. It never overwrites an existing file, and the text can be up to 128 KB. It is flagged as potentially destructive, but in practice it only creates new files.",
+  "keyInputs": "fileName (a plain file name with its extension, no folder path), txtContent (the text to write)"
+ }
+}

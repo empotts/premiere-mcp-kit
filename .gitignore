@@ -1,0 +1,5 @@
+queue/
+__pycache__/
+*.pyc
+.DS_Store
+dump.json
