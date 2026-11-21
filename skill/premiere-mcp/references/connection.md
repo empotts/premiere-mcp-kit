@@ -20,6 +20,8 @@ Premiere Beta DVA Test Host running PremiereMCPRelay.test.ts ─┘──HTTP─
 
 ## Checklist when calls fail
 
+Run `python3 -I scripts/relay_status.py` first. It checks the heartbeat and the queue permissions and says what to fix.
+
 1. **Is Premiere Beta open, with the relay test running in the DVA Test Host?**
    - Check that the heartbeat is recent: `cat ~/.local/share/premiere-mcp-bridge/queue/heartbeat` (epoch ms). Compare it with `python3 -c 'import time;print(int(time.time()*1000))'`.
    - A gap of more than a few seconds means the relay isn't running. Ask the user to start it again; it stops after 12 h.
